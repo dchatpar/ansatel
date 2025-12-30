@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GlowUp - Service Provider Dashboard</title>
+
+  <!-- Font Awesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  .order-history {
+  margin-top: 30px;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.order-history h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.order-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.order-table th,
+.order-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+.order-table th {
+  background-color: #f5f5f5;
+  color: #555;
+  font-weight: 600;
+}
+
+.order-table td .status {
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.status.completed {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status.pending {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status.upcoming {
+  background-color: #e2e3e5;
+  color: #6c757d;
+}
+
+</style>
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="orders.css"/>
+</head>
+<body>
+  <div class="dashboard-container">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <!-- Optional: Add Logo Image -->
+        <!-- <img src="logo.png" alt="GlowUp Logo"> -->
+        <span>GlowUp</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="desboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+          <li class="active"><a href="orders.html"><i class="fas fa-calendar-alt"></i> Orders</a></li>
+          <li ><a href="earnings.html"><i class="fas fa-wallet"></i> Earnings</a></li>
+          <li><a href="profile.html"><i class="fas fa-history"></i>Profile</a></li>
+          <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+          <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Header -->
+      <header class="header">
+        <div class="header-left">
+          <h1>Dashboard</h1>
+          <div class="date-time" style="display: none;">
+            <span id="current-date"></span>
+            <span id="current-time"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Today's Schedule Section -->
+
+<!-- Order History Section -->
+<section class="section order-history">
+  <div class="section-header">
+    <h2>Order History</h2>
+  </div>
+
+  <div class="order-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Order Item</th>
+          <th>Timing</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#GLOW1001</td>
+          <td>Hair Spa</td>
+          <td>10:00 AM - 11:30 AM</td>
+          <td><span class="status completed">Completed</span></td>
+        </tr>
+        <tr>
+          <td>#GLOW1002</td>
+          <td>Manicure & Pedicure</td>
+          <td>12:00 PM - 1:00 PM</td>
+          <td><span class="status completed">Completed</span></td>
+        </tr>
+        <tr>
+          <td>#GLOW1003</td>
+          <td>Facial & Cleanup</td>
+          <td>2:00 PM - 3:30 PM</td>
+          <td><span class="status pending">Pending</span></td>
+        </tr>
+        <tr>
+          <td>#GLOW1004</td>
+          <td>Waxing</td>
+          <td>4:30 PM - 5:30 PM</td>
+          <td><span class="status upcoming">Upcoming</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+      <!-- Optional Modals (add later if needed) -->
+      <!-- <div id="rejection-modal" class="modal">...</div> -->
+      <!-- <div id="completion-modal" class="modal">...</div> -->
+
+    </main>
+  </div>
+
+  <!-- JavaScript -->
+  <script src="orders.js"></script>
+</body>
+</html>

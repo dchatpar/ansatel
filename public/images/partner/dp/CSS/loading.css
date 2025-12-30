@@ -1,0 +1,23 @@
+#name {
+  font-family: 'Poetsen One', sans-serif; /* Or your preferred font */
+  font-size: 3em;
+  color: white; /* Changed text color to white */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #007bff; /* Changed background color to blue */
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0; /* Initially hidden */
+  transform: translateY(20px); /* Optional: Start slightly below */
+  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+.letter.appear {
+  opacity: 1;
+  transform: translateY(0);
+}

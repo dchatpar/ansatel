@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+       
+        .logo-container{
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .gradient-text {
+            background: linear-gradient(to right,#ffffff, #fb6e91); /* Gradient colors */
+            background-size: 200% auto;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+            animation: gradientEffect 2.5s linear infinite; /* Apply the gradient effect animation */
+          }
+          
+          /* Keyframes to move the gradient */
+          @keyframes gradientEffect {
+            0% {
+              background-position: 200% center;
+            }
+            100% {
+              background-position: -200% center;
+            }
+          }
+    </style>
+</head>
+<body>
+    <script>
+        
+        setTimeout(function() {
+    window.location.href = 'login.php';
+}, 2000);
+    </script>
+    <div class="logo-container">
+        <div class="text-center">
+          <div class="gradient-text text-4xl font-bold">
+              Bella Vella
+          </div><br>
+                    <div class="gradient-text text-4xl font-bold">
+             Partner app
+          </div>
+          
+          
+          
+          <p class="mt-4 text-primary font-semibold" style="color: #fb6e91;">Loading...</p>
+      </div>
+      </div>
+</body>
+</html>

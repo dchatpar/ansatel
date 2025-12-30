@@ -1,0 +1,16 @@
+
+.slider-pattern{background:url(../images/slider-pattern.png);}
+.slider-text{ color:#bf8228; position:absolute; top:0px; text-align:center;}
+.flex-caption h1, .flex-caption a{color:#bf8228}
+.flex-control-nav a { background:url(../images/slider-nav.png) no-repeat;}
+.flex-control-paging li a:hover, .flex-control-paging li a.flex-active{
+	 background:url(../images/slider-nav-h.png) no-repeat;
+}
+
+
+#outerbeforecontent h1{color:#969696; text-shadow:1px 1px 1px #070707; text-transform:none; font-size:20px;}
+.light{background:url(../images/bfc-light.png) no-repeat bottom;}
+
+
+.pagetitle{ background:url(../images/opacity.png); }
+

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partner Registration</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #faf5ff;
+            color: #4a2c82;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background-color: #8a63d2;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        .navbar-icon {
+            font-size: 1.3rem;
+        }
+        .container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            max-width: 100%;
+        }
+        .page {
+            display: none;
+            height: 100%;
+        }
+        .page.active {
+            display: flex;
+            flex-direction: column;
+        }
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: #5e3a9e;
+        }
+        .subtitle {
+            color: #7d7d7d;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .form-group {
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #5e3a9e;
+        }
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d9c7ff;
+            border-radius: 10px;
+            font-size: 1rem;
+            background-color: white;
+            color: #4a2c82;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #8a63d2;
+            box-shadow: 0 0 0 2px rgba(138, 99, 210, 0.2);
+        }
+        .upload-area {
+            border: 2px dashed #d9c7ff;
+            border-radius: 15px;
+            padding: 25px 15px;
+            text-align: center;
+            margin: 20px 0;
+            background-color: white;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .upload-icon {
+            font-size: 2.8rem;
+            color: #8a63d2;
+            margin-bottom: 15px;
+        }
+        .upload-text {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            color: #5e3a9e;
+        }
+        .upload-subtext {
+            color: #7d7d7d;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        .btn {
+            background-color: #8a63d2;
+            color: white;
+            border: none;
+            padding: 16px;
+            width: 100%;
+            border-radius: 10px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.2s;
+        }
+        .btn:hover {
+            background-color: #7a53c2;
+        }
+        .btn-secondary {
+            background-color: white;
+            color: #8a63d2;
+            border: 1px solid #8a63d2;
+        }
+        .btn-secondary:hover {
+            background-color: #f5f0ff;
+        }
+        .btn:disabled {
+            background-color: #d9c7ff;
+            cursor: not-allowed;
+        }
+        .progress-container {
+            margin: 15px 0 25px;
+        }
+        .progress-bar {
+            height: 8px;
+            background-color: #e9e0ff;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress {
+            height: 100%;
+            background-color: #8a63d2;
+            width: 0%;
+            transition: width 0.3s;
+        }
+        .progress-text {
+            text-align: right;
+            font-size: 0.85rem;
+            color: #7d7d7d;
+            margin-top: 6px;
+        }
+        .preview-container {
+            margin: 15px 0;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .preview-image {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 10px;
+            border: 1px solid #e9e0ff;
+            margin-bottom: 15px;
+            object-fit: contain;
+            background-color: #faf5ff;
+        }
+        .doc-status {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 14px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .doc-status.completed {
+            background-color: #f1eaff;
+        }
+        .doc-icon {
+            margin-right: 12px;
+            font-size: 1.4rem;
+            color: #8a63d2;
+        }
+        .doc-name {
+            flex-grow: 1;
+            font-weight: 500;
+            color: #5e3a9e;
+        }
+        .doc-check {
+            color: #8a63d2;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        .footer-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 0;
+            background-color: white;
+            border-top: 1px solid #e9e0ff;
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #7d7d7d;
+            font-size: 0.8rem;
+        }
+        .nav-icon {
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+        }
+        .nav-item.active {
+            color: #8a63d2;
+        }
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .scroll-content {
+            flex: 1;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-icon">←</div>
+        <div class="navbar-title">Partner Registration</div>
+        <div class="navbar-icon">⋮</div>
+    </div>
+
+    <div class="container">
+        <!-- Partner Info Page -->
+        <div id="partner-info-page" class="page active">
+            <div class="content-wrapper">
+                <div class="scroll-content">
+                    <h2>Your Information</h2>
+                    <p class="subtitle">Please fill in your personal details to complete your partner profile</p>
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dob">Date of Birth</label>
+                        
+                        <!-- <option value="" disabled selected>Select your date of birth</option> -->
+                        <input type="date" id="dob" placeholder="Select your date of birth">
+                        
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address1">Address Line 1</label>
+                        <input type="text" id="address1" placeholder="Street address, P.O. box">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address2">Address Line 2</label>
+                        <input type="text" id="address2" placeholder="Apartment, suite, unit">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address3">Address Line 3</label>
+                        <input type="text" id="address3" placeholder="Additional address information">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" placeholder="Enter your city">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" placeholder="Enter your state">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pincode">PIN Code</label>
+                        <input type="text" id="pincode" placeholder="Enter your PIN code">
+                    </div>
+                </div>
+                
+                <button id="next-to-docs" class="btn">Continue to Documents</button>
+            </div>
+        </div>
+        
+        <!-- Partner Docs Page -->
+        <div id="partner-docs-page" class="page">
+            <div class="content-wrapper">
+                <div class="scroll-content">
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div class="progress" id="upload-progress"></div>
+                        </div>
+                        <div class="progress-text" id="progress-text">0/4 documents uploaded</div>
+                    </div>
+                    
+                    <div id="document-status">
+                        <div class="doc-status" id="aadhar-status">
+                            <span class="doc-icon">🆔</span>
+                            <span class="doc-name">Aadhar Card</span>
+                            <span class="doc-check">✓</span>
+                        </div>
+                        <div class="doc-status" id="pan-status">
+                            <span class="doc-icon">💳</span>
+                            <span class="doc-name">PAN Card</span>
+                            <span class="doc-check"></span>
+                        </div>
+                        <div class="doc-status" id="dlf-status">
+                            <span class="doc-icon">🚗</span>
+                            <span class="doc-name">Driving License (Front)</span>
+                            <span class="doc-check"></span>
+                        </div>
+                        <div class="doc-status" id="dlb-status">
+                            <span class="doc-icon">🚗</span>
+                            <span class="doc-name">Driving License (Back)</span>
+                            <span class="doc-check"></span>
+                        </div>
+                    </div>
+                    
+                    <h2 id="doc-title">Upload Aadhar Card</h2>
+                    <p class="subtitle" id="doc-subtitle">We need this for verification. Your information is kept secure and private.</p>
+                    
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-icon">📁</div>
+                        <div class="upload-text" id="upload-text">Select file</div>
+                        <div class="upload-subtext">or</div>
+                        <button class="btn btn-secondary" id="open-camera">Open Camera & Take Photo</button>
+                        <input type="file" id="file-input" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <div class="preview-container" id="preview-container" style="display: none;">
+                        <img id="preview-image" class="preview-image" src="" alt="Document Preview">
+                        <button id="change-document" class="btn btn-secondary" style="margin-top: 15px;">Change Document</button>
+                    </div>
+                </div>
+                
+                <div>
+                    <button id="upload-btn" class="btn" disabled>Upload Document</button>
+                    <button id="back-to-info" class="btn btn-secondary">Back to Information</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-nav">
+        <div class="nav-item active">
+            <div class="nav-icon">🏠</div>
+            <div>Home</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">📋</div>
+            <div>Profile</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">💬</div>
+            <div>Messages</div>
+        </div>
+        <div class="nav-item">
+            <div class="nav-icon">⚙️</div>
+            <div>Settings</div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Page navigation
+            const infoPage = document.getElementById('partner-info-page');
+            const docsPage = document.getElementById('partner-docs-page');
+            const nextToDocsBtn = document.getElementById('next-to-docs');
+            const backToInfoBtn = document.getElementById('back-to-info');
+            
+            nextToDocsBtn.addEventListener('click', function() {
+                // Validate info page fields here if needed
+                infoPage.classList.remove('active');
+                docsPage.classList.add('active');
+                updateDocumentUI(currentDocIndex);
+            });
+            
+            backToInfoBtn.addEventListener('click', function() {
+                docsPage.classList.remove('active');
+                infoPage.classList.add('active');
+            });
+            
+            // Document upload flow
+            const documents = [
+                { 
+                    name: 'Aadhar Card', 
+                    id: 'aadhar',
+                    statusElement: document.getElementById('aadhar-status'),
+                    file: null,
+                    uploaded: false
+                },
+                { 
+                    name: 'PAN Card', 
+                    id: 'pan',
+                    statusElement: document.getElementById('pan-status'),
+                    file: null,
+                    uploaded: false
+                },
+                { 
+                    name: 'Driving License (Front)', 
+                    id: 'dlf',
+                    statusElement: document.getElementById('dlf-status'),
+                    file: null,
+                    uploaded: false
+                },
+                { 
+                    name: 'Driving License (Back)', 
+                    id: 'dlb',
+                    statusElement: document.getElementById('dlb-status'),
+                    file: null,
+                    uploaded: false
+                }
+            ];
+            
+            let currentDocIndex = 0;
+            const docTitle = document.getElementById('doc-title');
+            const docSubtitle = document.getElementById('doc-subtitle');
+            const uploadText = document.getElementById('upload-text');
+            const uploadArea = document.getElementById('upload-area');
+            const fileInput = document.getElementById('file-input');
+            const previewContainer = document.getElementById('preview-container');
+            const previewImage = document.getElementById('preview-image');
+            const uploadBtn = document.getElementById('upload-btn');
+            const changeDocumentBtn = document.getElementById('change-document');
+            const progressBar = document.getElementById('upload-progress');
+            const progressText = document.getElementById('progress-text');
+            
+            function updateDocumentUI(index) {
+                const doc = documents[index];
+                docTitle.textContent = `Upload ${doc.name}`;
+                uploadText.textContent = 'Select file';
+                
+                // Reset upload area
+                previewContainer.style.display = 'none';
+                uploadArea.style.display = 'flex';
+                uploadBtn.disabled = true;
+                uploadBtn.textContent = 'Upload Document';
+                
+                // Update progress
+                const uploadedCount = documents.filter(d => d.uploaded).length;
+                const progressPercent = (uploadedCount / documents.length) * 100;
+                progressBar.style.width = `${progressPercent}%`;
+                progressText.textContent = `${uploadedCount}/${documents.length} documents uploaded`;
+            }
+            
+            // File selection
+            uploadArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', function(e) {
+                if (e.target.files.length > 0) {
+                    const file = e.target.files[0];
+                    documents[currentDocIndex].file = file;
+                    
+                    // Show preview
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        previewImage.src = event.target.result;
+                        previewContainer.style.display = 'block';
+                        uploadArea.style.display = 'none';
+                        uploadBtn.disabled = false;
+                    };
+                    reader.readAsDataURL(file);
+                    
+                    uploadText.textContent = file.name;
+                }
+            });
+            
+            // Change document button
+            changeDocumentBtn.addEventListener('click', function() {
+                previewContainer.style.display = 'none';
+                uploadArea.style.display = 'flex';
+                fileInput.value = ''; // Reset file input
+            });
+            
+            // Upload button
+            uploadBtn.addEventListener('click', function() {
+                // Simulate upload process
+                uploadBtn.disabled = true;
+                uploadBtn.textContent = 'Uploading...';
+                
+                setTimeout(function() {
+                    // Mark as uploaded
+                    documents[currentDocIndex].uploaded = true;
+                    documents[currentDocIndex].statusElement.classList.add('completed');
+                    documents[currentDocIndex].statusElement.querySelector('.doc-check').textContent = '✓';
+                    
+                    // Move to next document or finish
+                    const nextIndex = currentDocIndex + 1;
+                    if (nextIndex < documents.length) {
+                        currentDocIndex = nextIndex;
+                        updateDocumentUI(currentDocIndex);
+                    } else {
+                        // All documents uploaded
+                        docTitle.textContent = 'All documents uploaded!';
+                        docSubtitle.textContent = 'Thank you for completing your profile.';
+                        uploadArea.style.display = 'none';
+                        previewContainer.style.display = 'none';
+                        uploadBtn.style.display = 'none';
+                        
+                        // Update progress to 100%
+                        progressBar.style.width = '100%';
+                        progressText.textContent = `${documents.length}/${documents.length} documents uploaded`;
+                    }
+                    
+                    uploadBtn.disabled = false;
+                }, 1500); // Simulate network delay
+            });
+            
+            // Open camera button (placeholder functionality)
+            document.getElementById('open-camera').addEventListener('click', function() {
+                alert('Camera functionality would open here to capture your document');
+            });
+        });
+    </script>
+</body>
+</html>

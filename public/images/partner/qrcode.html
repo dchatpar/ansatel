@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Scanner</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4361ee;
+      --secondary: #3f37c9;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --success: #4cc9f0;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background-color: #f5f7ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(67, 97, 238, 0.15);
+      padding: 2rem;
+      width: 90%;
+      max-width: 400px;
+      margin: 2rem auto;
+    }
+
+    h1 {
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    #reader {
+      width: 100%;
+      margin: 1rem auto;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #reader::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 2000px rgba(67, 97, 238, 0.1);
+    }
+
+    #result {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background-color: rgba(76, 201, 240, 0.1);
+      border-radius: 8px;
+      color: var(--dark);
+      font-size: 1rem;
+      border-left: 4px solid var(--success);
+      text-align: left;
+      word-break: break-all;
+    }
+
+    .scan-label {
+      display: block;
+      margin: 1rem 0;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .footer {
+      margin-top: 2rem;
+      color: #6c757d;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>QR Code Scanner</h1>
+    <span class="scan-label">Position QR code inside the frame</span>
+    <div id="reader"></div>
+    <div id="result">Ready to scan...</div>
+  </div>
+  <div class="footer">Scan any QR code to get its content</div>
+
+  <script>
+    let html5QrCode;
+    let cameraStopped = false;
+
+    function onScanSuccess(decodedText, decodedResult) {
+      if (cameraStopped) return;
+      
+      // Update result
+      document.getElementById('result').innerHTML = `
+        <strong>Scanned Result:</strong><br>
+        ${decodedText}
+      `;
+      
+      // Stop the camera
+      html5QrCode.stop().then(() => {
+        cameraStopped = true;
+      }).catch(err => {
+        console.error("Error stopping camera:", err);
+      });
+    }
+
+    function onScanFailure(error) {
+      // You can optionally handle scan failure here
+    }
+
+    // Initialize with back camera only
+    function startScanner() {
+      html5QrCode = new Html5Qrcode("reader");
+      
+      // Get back camera
+      Html5Qrcode.getCameras().then(devices => {
+        let backCamera = null;
+        
+        // Try to find a back-facing camera
+        for (const device of devices) {
+          if (device.label.toLowerCase().includes("back") || 
+              device.label.toLowerCase().includes("rear")) {
+            backCamera = device;
+            break;
+          }
+        }
+        
+        // If no back camera found, use the last device (usually back camera on mobile)
+        if (!backCamera && devices.length > 0) {
+          backCamera = devices[devices.length - 1];
+        }
+        
+        if (backCamera) {
+          const cameraId = backCamera.id;
+          html5QrCode.start(
+            cameraId,
+            {
+              fps: 10,
+              qrbox: { width: 250, height: 250 },
+              facingMode: "environment" // explicitly request rear camera
+            },
+            onScanSuccess,
+            onScanFailure
+          ).catch(err => {
+            console.error("Error starting scanner:", err);
+            document.getElementById('result').innerText = "Error starting camera. Please ensure camera permissions are granted.";
+          });
+        } else {
+          document.getElementById('result').innerText = "No camera found";
+        }
+      }).catch(err => {
+        console.error("Error getting cameras:", err);
+        document.getElementById('result').innerText = "Cannot access camera";
+      });
+    }
+
+    // Start scanner when page loads
+    window.onload = startScanner;
+  </script>
+</body>
+</html>

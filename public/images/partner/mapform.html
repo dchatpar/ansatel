@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Address Form with Google Maps</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="tel"] {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        #map {
+            height: 400px;
+            width: 100%;
+            margin-top: 10px;
+            border: 1px solid #ddd;
+        }
+        #location-search {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background-color: #4285f4;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #3367d6;
+        }
+        .coordinates {
+            margin-top: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>Address Information</h1>
+    <form id="address-form">
+        <div class="form-group">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="contact">Contact Number:</label>
+            <input type="tel" id="contact" name="contact" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="address1">Address Line 1:</label>
+            <input type="text" id="address1" name="address1" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="address2">Address Line 2:</label>
+            <input type="text" id="address2" name="address2">
+        </div>
+        
+        <div class="form-group">
+            <label for="address3">Address Line 3:</label>
+            <input type="text" id="address3" name="address3">
+        </div>
+        
+        <div class="form-group">
+            <label>Location on Map:</label>
+            <input type="text" id="location-search" placeholder="Search for a location...">
+            <div id="map"></div>
+            <div class="coordinates">
+                Selected Coordinates: <span id="coordinates">Not selected</span>
+            </div>
+            <input type="hidden" id="latitude" name="latitude">
+            <input type="hidden" id="longitude" name="longitude">
+        </div>
+        
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        // Initialize the map
+        let map;
+        let marker;
+        
+        function initMap() {
+            // Create a new map centered on a default location
+            map = new google.maps.Map(document.getElementById("map"), {
+                center: { lat: 0, lng: 0 },
+                zoom: 2
+            });
+            
+            // Create a search box and link it to the UI element
+            const input = document.getElementById("location-search");
+            const searchBox = new google.maps.places.SearchBox(input);
+            
+            // Bias the SearchBox results towards current map's viewport
+            map.addListener("bounds_changed", () => {
+                searchBox.setBounds(map.getBounds());
+            });
+            
+            // Listen for the event when a place is selected from search results
+            searchBox.addListener("places_changed", () => {
+                const places = searchBox.getPlaces();
+                
+                if (places.length === 0) {
+                    return;
+                }
+                
+                // Clear existing markers
+                if (marker) {
+                    marker.setMap(null);
+                }
+                
+                // For each place, add a marker and zoom to it
+                const bounds = new google.maps.LatLngBounds();
+                places.forEach(place => {
+                    if (!place.geometry) {
+                        console.log("Returned place contains no geometry");
+                        return;
+                    }
+                    
+                    // Create a marker for each place
+                    marker = new google.maps.Marker({
+                        map,
+                        title: place.name,
+                        position: place.geometry.location,
+                        draggable: true
+                    });
+                    
+                    // Update coordinates display
+                    updateCoordinates(place.geometry.location.lat(), place.geometry.location.lng());
+                    
+                    // Add dragend event to marker
+                    marker.addListener("dragend", function() {
+                        updateCoordinates(marker.getPosition().lat(), marker.getPosition().lng());
+                    });
+                    
+                    if (place.geometry.viewport) {
+                        bounds.union(place.geometry.viewport);
+                    } else {
+                        bounds.extend(place.geometry.location);
+                    }
+                });
+                map.fitBounds(bounds);
+            });
+            
+            // Add click event to the map to place/update marker
+            map.addListener("click", (event) => {
+                if (marker) {
+                    marker.setMap(null);
+                }
+                
+                marker = new google.maps.Marker({
+                    position: event.latLng,
+                    map: map,
+                    draggable: true
+                });
+                
+                updateCoordinates(event.latLng.lat(), event.latLng.lng());
+                
+                // Add dragend event to marker
+                marker.addListener("dragend", function() {
+                    updateCoordinates(marker.getPosition().lat(), marker.getPosition().lng());
+                });
+            });
+        }
+        
+        function updateCoordinates(lat, lng) {
+            document.getElementById("coordinates").textContent = lat.toFixed(6) + ", " + lng.toFixed(6);
+            document.getElementById("latitude").value = lat;
+            document.getElementById("longitude").value = lng;
+        }
+        
+        // Handle form submission
+        document.getElementById("address-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            // Validate that a location has been selected
+            if (!document.getElementById("latitude").value || !document.getElementById("longitude").value) {
+                alert("Please select a location on the map");
+                return;
+            }
+            
+            // Here you can collect all form data and send it to your server
+            const formData = {
+                name: document.getElementById("name").value,
+                contact: document.getElementById("contact").value,
+                address1: document.getElementById("address1").value,
+                address2: document.getElementById("address2").value,
+                address3: document.getElementById("address3").value,
+                latitude: document.getElementById("latitude").value,
+                longitude: document.getElementById("longitude").value
+            };
+            
+            console.log("Form data:", formData);
+            alert("Form submitted successfully!\nCheck console for data.");
+            
+            // In a real application, you would send this data to your server
+            // Example:
+            // fetch('/api/save-address', {
+            //     method: 'POST',
+            //     headers: {
+            //         'Content-Type': 'application/json',
+            //     },
+            //     body: JSON.stringify(formData),
+            // })
+            // .then(response => response.json())
+            // .then(data => {
+            //     console.log('Success:', data);
+            // })
+            // .catch((error) => {
+            //     console.error('Error:', error);
+            // });
+        });
+    </script>
+    
+    <!-- Load Google Maps API with your key -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBEJY5VKuugpO29ARqF2qDMuSmnicxnDSs&libraries=places&callback=initMap" async defer></script>
+</body>
+</html>

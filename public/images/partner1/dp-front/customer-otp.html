@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Customer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- <link rel="stylesheet" href="css/styles.css"> -->
+     <style>
+        .otp-instructions {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.otp-icon {
+    font-size: 3rem;
+    color: #8a63d2;
+    margin-bottom: 15px;
+}
+.otp-input-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+.otp-input {
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    font-size: 1.5rem;
+    border: 2px solid #e0d0ff;
+    border-radius: 8px;
+}
+.otp-resend {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #7d7d7d;
+}
+     </style>
+
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-title">Verify Customer</div>
+        <div class="nav-item half-rounded">
+            <img src="https://via.placeholder.com/40" alt="Profile Photo" class="profile-photo">
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card service-otp-card">
+            <div class="otp-instructions">
+                <i class="fas fa-mobile-alt otp-icon"></i>
+                <h3>Enter Customer OTP</h3>
+                <p>Ask the customer for the 4-digit OTP sent to their mobile</p>
+            </div>
+            
+            <div class="customer-reminder">
+                <div class="customer-avatar">PS</div>
+                <div>
+                    <div class="customer-name">Priya Sharma</div>
+                    <div class="service-name">Premium Hair Spa</div>
+                </div>
+            </div>
+            
+            <div class="otp-input-container">
+                <input type="text" maxlength="1" class="otp-input">
+                <input type="text" maxlength="1" class="otp-input">
+                <input type="text" maxlength="1" class="otp-input">
+                <input type="text" maxlength="1" class="otp-input">
+            </div>
+            
+            <div class="otp-resend">
+                Didn't receive OTP? <a href="#">Resend OTP</a>
+            </div>
+            
+            <button class="btn btn-primary" onclick="location.href='scan.html'">
+                Verify & Start Service
+            </button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <div class="nav-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="nav-label">Dashboard</div>
+        </a>
+        <a href="orders.html" class="nav-item active">
+            <div class="nav-icon"><i class="fas fa-box-open"></i></div>
+            <div class="nav-label">Orders</div>
+        </a>
+        <a href="earnings.html" class="nav-item">
+            <div class="nav-icon"><i class="fas fa-wallet"></i></div>
+            <div class="nav-label">Earnings</div>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <div class="nav-icon"><i class="fas fa-user"></i></div>
+            <div class="nav-label">Profile</div>
+        </a>
+    </div>
+</body>
+</html>

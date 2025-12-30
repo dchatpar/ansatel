@@ -1,0 +1,30 @@
+Folder PATH listing for volume OS
+Volume serial number is 000001D9 063F:504C
+C:.
+|   .env.example
+|   .eslintrc.json
+|   .gitignore
+|   DIRECTORY_STRUCTURE.txt
+|   IMPLEMENTATION_PLAN.md
+|   next.config.js
+|   package.json
+|   postcss.config.js
+|   PROJECT_SUMMARY.md
+|   README.md
+|   STATUS.md
+|   tailwind.config.ts
+|   tsconfig.json
+|   
++---public
+|       manifest.json
+|       robots.txt
+|       
+\---src
+    +---app
+    |       globals.css
+    |       layout.tsx
+    |       
+    \---lib
+            constants.ts
+            utils.ts
+            

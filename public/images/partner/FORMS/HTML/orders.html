@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowUp - Service Provider Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href=" orders.css">
+ <style>
+    .order-card {
+    background: #fff;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    font-family: 'Poppins', sans-serif;
+}
+
+.order-card h3 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+.order-card button {
+    margin-top: 10px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #eee;
+    cursor: pointer;
+    margin-right: 10px;
+}
+
+.order-card button:hover {
+    background-color: #ccc;
+}
+
+ </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <!-- <img src="https://via.placeholder.com/40" alt="GlowUp Logo"> -->
+                <span>GlowUp</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="desboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li class="active"><a href="orders.html"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li><a href="loans.html"><i class="fas fa-hand-holding-usd"></i> Loans</a></li>
+                    <li><a href="earnings.html"><i class="fas fa-coins"></i> Earnings</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="#"><i class="fas fa-sign-out-alt"></i> Log-out</a></li>
+                    <!-- <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li> -->
+                </ul>
+                
+            </nav>
+           
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header>
+                <div class="header-left">
+                    <h1>Dashboard</h1>
+                    <div class="date-time" style="display: none">
+                        <span id="current-date"></span>
+                        <span id="current-time"></span>
+                    </div>
+                </div>
+                 
+            </header>
+
+            <section class="section order-history">
+              <div class="section-header">
+                <h2>Order History</h2>
+              </div>
+            
+              <div class="order-table">
+                <div class="order-card">
+                    <h3>Order #1001</h3>
+                    <p><strong>Customer:</strong> Riya Sharma</p>
+                    <p><strong>Service:</strong> Hair Spa</p>
+                    <p><strong>Status:</strong> <span style="color: green;">Confirmed</span></p>
+                    <button>View</button> <button style="color: red;">Reject</button>
+                </div>
+                
+                <div class="order-card">
+                    <h3>Order #1002</h3>
+                    <p><strong>Customer:</strong> Aman Verma</p>
+                    <p><strong>Service:</strong> Beard Trim</p>
+                    <p><strong>Status:</strong> <span style="color: orange;">Pending</span></p>
+                    <button>Confirm</button> <button style="color: red;">Reject</button>
+                </div>
+                
+                <div class="order-card">
+                    <h3>Order #1003</h3>
+                    <p><strong>Customer:</strong> Shruti Patel</p>
+                    <p><strong>Service:</strong> Facial Cleanup</p>
+                    <p><strong>Status:</strong> <span style="color: green;">Confirmed</span></p>
+                    <button>View</button> <button style="color: red;">Reject</button>
+                </div>
+                
+                <div class="order-card">
+                    <h3>Order #1004</h3>
+                    <p><strong>Customer:</strong> Raj Mehta</p>
+                    <p><strong>Service:</strong> Haircut</p>
+                    <p><strong>Status:</strong> <span style="color: red;">Rejected</span></p>
+                    <button>View</button>
+                </div>
+                
+                <div class="order-card">
+                    <h3>Order #1005</h3>
+                    <p><strong>Customer:</strong> Neha Singh</p>
+                    <p><strong>Service:</strong> Manicure</p>
+                    <p><strong>Status:</strong> <span style="color: orange;">Pending</span></p>
+                    <button>Confirm</button> <button style="color: red;">Reject</button>
+                </div>
+                
+              </div>
+            </section> 
+     </div>
+
+ 
+ 
+    <script src=" orders.js"></script>
+ </body>
+</html>

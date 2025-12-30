@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blocked Status</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --danger: #ef4444;
+            --danger-light: #fee2e2;
+            --danger-lighter: #fef2f2;
+            --gray: #6b7280;
+            --gray-light: #f3f4f6;
+            --white: #ffffff;
+            --nav-height: 70px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--danger-lighter);
+            color: #111827;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .navbar {
+            background-color: var(--danger);
+            color: white;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-right: auto;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .container-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transform: translateY(20px);
+            animation: slideUp 0.6s ease-out forwards;
+        }
+        
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            padding: 20px 24px;
+            background-color: var(--danger);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        
+        .header h1 {
+            font-size: clamp(18px, 2vw, 22px);
+            font-weight: 600;
+        }
+        
+        .status-badge {
+            background-color: var(--danger-lighter);
+            color: var(--danger);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-5px); }
+            40%, 80% { transform: translateX(5px); }
+        }
+        
+        .content {
+            padding: clamp(20px, 3vw, 32px);
+        }
+        
+        .status-card {
+            background-color: var(--danger-light);
+            border-left: 4px solid var(--danger);
+            padding: clamp(16px, 2vw, 20px);
+            border-radius: 0 8px 8px 0;
+            margin-bottom: clamp(24px, 3vw, 32px);
+            display: flex;
+            align-items: center;
+            gap: clamp(12px, 2vw, 16px);
+            animation: wobble 0.8s ease-out;
+        }
+        
+        @keyframes wobble {
+            0% { transform: translateX(0) rotate(0deg); }
+            15% { transform: translateX(-10px) rotate(-5deg); }
+            30% { transform: translateX(10px) rotate(3deg); }
+            45% { transform: translateX(-10px) rotate(-3deg); }
+            60% { transform: translateX(10px) rotate(2deg); }
+            75% { transform: translateX(-5px) rotate(-1deg); }
+            100% { transform: translateX(0) rotate(0deg); }
+        }
+        
+        .status-icon {
+            font-size: clamp(20px, 2vw, 24px);
+            color: var(--danger);
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
+        .status-info h2 {
+            font-size: clamp(16px, 2vw, 18px);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .status-info p {
+            font-size: clamp(13px, 1.5vw, 14px);
+            color: var(--gray);
+        }
+        
+        .details {
+            margin-top: clamp(16px, 2vw, 24px);
+        }
+        
+        .details h3 {
+            font-size: clamp(15px, 1.8vw, 16px);
+            font-weight: 600;
+            margin-bottom: clamp(12px, 1.5vw, 16px);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .details h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 2px;
+            background-color: var(--danger);
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: underlineGrow 0.8s ease-out forwards;
+        }
+        
+        @keyframes underlineGrow {
+            to {
+                transform: scaleX(1);
+            }
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: clamp(8px, 1vw, 12px);
+            animation: fadeInUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .detail-item:nth-child(1) { animation-delay: 0.2s; }
+        .detail-item:nth-child(2) { animation-delay: 0.3s; }
+        .detail-item:nth-child(3) { animation-delay: 0.4s; }
+        .detail-item:nth-child(4) { animation-delay: 0.5s; }
+        
+        .detail-label {
+            font-weight: 500;
+            color: var(--gray);
+            min-width: 120px;
+            width: 120px;
+            margin-bottom: 4px;
+        }
+        
+        .detail-value {
+            font-weight: 500;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .reason-box {
+            background-color: var(--danger-lighter);
+            border: 1px solid var(--danger-light);
+            border-radius: 8px;
+            padding: clamp(12px, 2vw, 16px);
+            margin-top: clamp(16px, 2vw, 24px);
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .reason-box h4 {
+            font-size: 15px;
+            color: var(--danger);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .reason-box p {
+            font-size: clamp(13px, 1.5vw, 14px);
+            line-height: 1.5;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: clamp(24px, 3vw, 32px);
+            animation: fadeIn 0.8s ease-out;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background-color: var(--danger);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: #dc2626;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--gray);
+            color: var(--gray);
+        }
+        
+        .btn-outline:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            transform: translateY(-2px);
+        }
+        
+        .appeal-process {
+            margin-top: clamp(24px, 3vw, 40px);
+            padding: clamp(16px, 2vw, 20px);
+            background-color: var(--gray-light);
+            border-radius: 8px;
+            animation: slideInRight 0.8s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .appeal-process h3 {
+            font-size: clamp(15px, 1.8vw, 16px);
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--danger);
+        }
+        
+        .appeal-process ol {
+            padding-left: 20px;
+        }
+        
+        .appeal-process li {
+            margin-bottom: 8px;
+            font-size: clamp(13px, 1.5vw, 14px);
+        }
+
+        @media (max-width: 480px) {
+            .detail-label {
+                min-width: 100%;
+                width: 100%;
+            }
+            
+            .detail-value {
+                min-width: 100%;
+                padding-left: 12px;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .nav-links {
+                gap: 8px;
+            }
+            
+            .nav-link {
+                padding: 6px 8px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+  
+    <div class="container-wrapper">
+        <div class="container">
+            <div class="header">
+                <h1>Account Status</h1>
+                <div class="status-badge">
+                    <i class="fas fa-ban"></i>
+                    <span>Account Blocked</span>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="status-card">
+                    <div class="status-icon">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="status-info">
+                        <h2>Your account has been restricted</h2>
+                        <p>We've detected unusual activity on your account. Please review the details below.</p>
+                    </div>
+                </div>
+                
+                <div class="details">
+                    <h3>Account Details</h3>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Account ID:</div>
+                        <div class="detail-value">USER-7842-2023</div>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <div class="detail-label">Contact Email:</div>
+                        <div class="detail-value">user@example.com</div>
+                    </div>
+                </div>
+                
+                <div class="reason-box">
+                    <h4>
+                        <i class="fas fa-info-circle"></i>
+                        Reason for Block
+                    </h4>
+                    <p>
+                        Your account was flagged for multiple failed login attempts from different locations 
+                        within a short time period. This activity suggests a possible security breach or 
+                        unauthorized access attempt.
+                    </p>
+                </div>
+                
+          
+                
+                
+            </div>
+        </div>
+    </div>
+    <script>
+        history.pushState(null, null, location.href);
+        window.onpopstate = function () {
+            history.go(1);
+        };
+    </script>
+</body>
+</html>

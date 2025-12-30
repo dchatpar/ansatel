@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delivery Partner Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Wrapper for responsive layout -->
+  <div class="md:flex h-screen">
+    <button id="toggleSidebar" class="md:hidden fixed top-4 left-4 z-50 bg-white shadow p-2 rounded-full">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      
+    <!-- Sidebar for Desktop -->
+<!-- Sidebar -->
+<aside id="sidebar" class="w-64 bg-white shadow-lg fixed md:static z-40 top-0 left-0 h-full transform -translate-x-full md:translate-x-0 transition-transform duration-300 md:flex flex-col justify-between p-5">
+    <!-- Your existing sidebar content -->
+   
+          <div>
+        <div class="flex items-center space-x-4 mb-6">
+          <img src="https://i.pravatar.cc/60" alt="profile" class="rounded-full w-12 h-12">
+          <div>
+            <p class="text-lg font-semibold">Vansh</p>
+            <p class="text-sm text-gray-500">Delivery Partner</p>
+          </div>
+        </div>
+        <nav class="space-y-4">
+          <a href="#" class="block px-3 py-2 rounded-lg bg-blue-100 text-blue-700">📦 Orders</a>
+          <a href="#" class="block px-3 py-2 hover:bg-gray-100">🚗 My Deliveries</a>
+          <a href="#" class="block px-3 py-2 hover:bg-gray-100">💰 Earnings</a>
+          <a href="#" class="block px-3 py-2 hover:bg-gray-100">📊 Stats</a>
+          <a href="#" class="block px-3 py-2 hover:bg-gray-100">⚙️ Settings</a>
+        </nav>
+      </div>
+      <button class="text-red-500 hover:underline mt-10">🔓 Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 p-4 md:p-6 overflow-y-auto">
+      <h1 class="text-xl md:text-2xl font-bold mb-6">Customer Order</h1>
+
+      <div class="bg-white rounded-xl shadow-md p-4 md:p-6 space-y-4" id="order-card">
+
+        <div class="flex justify-between items-center flex-wrap gap-2">
+          <div>
+            <p class="text-gray-500">Order ID</p>
+            <p class="text-xl font-semibold">#123456</p>
+          </div>
+          <span id="order-status" class="px-3 py-1 rounded-full text-sm bg-yellow-100 text-yellow-700">Pending</span>
+        </div>
+
+        <div>
+          <p class="text-gray-500">Customer</p>
+          <p class="text-lg font-medium">Riya Patel</p>
+          <p class="text-sm text-gray-400">Gota, Ahmedabad</p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-3 flex-wrap" id="action-buttons">
+          <button onclick="acceptOrder()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg shadow">✅ Accept</button>
+          <button onclick="rejectOrder()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg shadow">❌ Reject</button>
+        </div>
+
+        <!-- Reject Message -->
+        <p id="reject-message" class="text-red-500 font-semibold hidden">❌ You have rejected this order.</p>
+
+        <!-- Extra Order Info (Visible only when accepted) -->
+        <div id="extra-info" class="space-y-4 hidden border-t pt-4 mt-4">
+          <div>
+            <p class="text-gray-500 font-medium">Delivery Time</p>
+            <p class="text-blue-600 font-bold">20 mins</p>
+          </div>
+
+          <div class="border-t pt-4 space-y-2">
+            <p class="text-lg font-bold text-gray-700">Customer Details</p>
+            <div class="text-gray-600 space-y-1">
+              <p><strong>Name:</strong> Riya Patel</p>
+              <p><strong>Phone:</strong> +91 98765 43210</p>
+              <p><strong>Email:</strong> riya.patel@example.com</p>
+              <p><strong>Address:</strong> 303, Sky Residency, Gota, Ahmedabad - 382481</p>
+            </div>
+
+            <div class="pt-2 text-gray-700 space-y-1">
+              <p class="font-bold">Order Summary:</p>
+              <ul class="list-disc list-inside text-sm">
+                <li>1x Facial Cleanup</li>
+                <li>1x Hair Spa</li>
+                <li>2x Threading</li>
+              </ul>
+              <p><strong>Total:</strong> ₹1,800</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3 pt-2 flex-wrap">
+            <button onclick="startNavigation()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg shadow">📍 Start Navigation</button>
+            <button onclick="completeDelivery()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg shadow">✅ Mark Delivered</button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navbar -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-white shadow-md flex justify-around p-3 md:hidden">
+    <button class="text-blue-600 font-semibold text-xl">📦</button>
+    <button class="text-gray-500 text-xl">🚗</button>
+    <button class="text-gray-500 text-xl">💰</button>
+    <button class="text-gray-500 text-xl">⚙️</button>
+  </nav>
+
+  <script>
+    function acceptOrder() {
+      document.getElementById('extra-info').classList.remove('hidden');
+      document.getElementById('order-status').textContent = 'Accepted';
+      document.getElementById('order-status').className = 'px-3 py-1 rounded-full text-sm bg-green-100 text-green-700';
+      const rejectBtn = document.querySelector('#action-buttons button:nth-child(2)');
+      rejectBtn.remove();
+    }
+
+    function rejectOrder() {
+      document.getElementById('reject-message').classList.remove('hidden');
+      document.getElementById('order-status').textContent = 'Rejected';
+      document.getElementById('order-status').className = 'px-3 py-1 rounded-full text-sm bg-red-100 text-red-700';
+      const acceptBtn = document.querySelector('#action-buttons button:nth-child(1)');
+      acceptBtn.remove();
+    }
+
+    function startNavigation() {
+      alert("Opening Google Maps...");
+    }
+
+    function completeDelivery() {
+      alert("Order marked as delivered!");
+    }
+    const toggleBtn = document.getElementById('toggleSidebar');
+  const sidebar = document.getElementById('sidebar');
+
+  toggleBtn.addEventListener('click', () => {
+    sidebar.classList.toggle('-translate-x-full');
+  });
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OTP Verification</title>
+  <link rel="stylesheet" href="../CSS/otp.css"/>
+</head>
+<body>
+
+<div class="container">
+  <div>
+    <div class="header">
+      <button class="back-button">
+        <a href="../HTML/index.html"><img src="../IMAGES/back.png" alt="Back" /></a>
+      </button>
+      <h1 class="title">OTP Verification</h1>
+    </div>
+
+    <p class="description">We have sent a verification code to</p>
+    <p class="phone-number">+91-7016364407</p>
+  </div>
+
+  <div class="otp-container">
+    <input type="text" maxlength="1" class="otp-input" />
+    <input type="text" maxlength="1" class="otp-input" />
+    <input type="text" maxlength="1" class="otp-input" />
+    <input type="text" maxlength="1" class="otp-input" />
+    <input type="text" maxlength="1" class="otp-input" />
+    <input type="text" maxlength="1" class="otp-input" />
+  </div>
+
+  <div class="resend">
+    Didn’t get the OTP?
+    <span id="resend-timer">Resend SMS in 10s</span>
+  </div>
+
+  <div class="footer">
+    <button>Go back to login methods</button>
+  </div>
+</div>
+
+<script src="../JS/otp.js"></script>
+</body>
+</html>

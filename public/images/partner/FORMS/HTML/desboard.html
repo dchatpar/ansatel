@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowUp - Service Provider Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="desboard.css">
+    
+    <!-- <style>
+    body {
+        background: linear-gradient(#ff7f50, #ff6347);
+    }
+    
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 250px;
+        background-color: #2c3e50;
+    }
+
+    /* Adding a non-existent CSS property */
+    .sidebar {
+        display: block;
+        full-height: 100%; /* This is not a valid property */
+    }
+</style> -->
+
+ 
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <!-- <img src="https://via.placeholder.com/40" alt="GlowUp Logo"> -->
+                <span>GlowUp</span>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active"><a href="desboard.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="orders.html"><i class="fas fa-shopping-bag"></i> Orders</a></li>
+                    <li><a href="loans.html"><i class="fas fa-hand-holding-usd"></i> Loans</a></li>
+                    <li><a href="earnings.html"><i class="fas fa-coins"></i> Earnings</a></li>
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="#"><i class="fas fa-sign-out-alt"></i> Log-out</a></li>
+                    <!-- <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li> -->
+                </ul>
+                
+                
+            </nav>
+           
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header>
+                <div class="header-left">
+                    <h1>Dashboard</h1>
+                    <div class="date-time" style="display: none">
+                        <span id="current-date"></span>
+                        <span id="current-time"></span>
+                    </div>
+                </div>
+                 
+            </header>
+
+            <!-- Stats Cards -->
+            <div class="stats-cards">
+                <div class="card">
+                    <div class="card-icon bg-blue">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Today's Appointments</h3>
+                        <p>4</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon bg-green">
+                     <h2 style="color: white;">  &#8377;</h2>
+
+                    </div>
+                    <div class="card-info">
+                        <h3>Today's Earnings</h3>
+                        <p>₹1,800</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon bg-orange">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Your Rating</h3>
+                        <p>4.8/5</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon bg-purple">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="card-info">
+                        <h3>Avg. Service Time</h3>
+                        <p>45 mins</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Service Request -->
+            
+
+            <div class="section new-request" id="new-request-section">
+              <div class="section-header">
+                  <h2>New Service Request</h2>
+              </div>
+              <div class="request-card">
+                  <div class="request-info">
+                      <h3>Facial & Cleanup</h3>
+                      <p><i class="fas fa-clock"></i> Today, 2:00 PM - 3:30 PM</p>
+                      <p><i class="fas fa-map-marker-alt"></i> 12.3 km away - HSR Layout, Bangalore</p>
+                      <p>₹ 600</p>
+                  </div>
+                  <div class="request-actions">
+                      <button class="btn btn-reject" id="reject-btn">Reject</button>
+                      <button class="btn btn-accept" id="accept-btn">Accept</button>
+                  </div>
+              </div>
+              <div class="request-card">
+                  <div class="request-info">
+                      <h3>Facial & Cleanup</h3>
+                      <p><i class="fas fa-clock"></i> Today, 2:00 PM - 3:30 PM</p>
+                      <p><i class="fas fa-map-marker-alt"></i> 12.3 km away - HSR Layout, Bangalore</p>
+                      <p>₹ 600</p>                  </div>
+                  <div class="request-actions">
+                      <button class="btn btn-reject" id="reject-btn">Reject</button>
+                      <button class="btn btn-accept" id="accept-btn">Accept</button>
+                  </div>
+              </div>
+              <div class="request-card">
+                  <div class="request-info">
+                      <h3>Facial & Cleanup</h3>
+                      <p><i class="fas fa-clock"></i> Today, 2:00 PM - 3:30 PM</p>
+                      <p><i class="fas fa-map-marker-alt"></i> 12.3 km away - HSR Layout, Bangalore</p>
+                      <p>₹ 600</p>                  </div>
+                  <div class="request-actions">
+                      <button class="btn btn-reject" id="reject-btn">Reject</button>
+                      <button class="btn btn-accept" id="accept-btn">Accept</button>
+                  </div>
+              </div>
+              <div class="request-card">
+                  <div class="request-info">
+                      <h3>Facial & Cleanup</h3>
+                      <p><i class="fas fa-clock"></i> Today, 2:00 PM - 3:30 PM</p>
+                      <p><i class="fas fa-map-marker-alt"></i> 12.3 km away - HSR Layout, Bangalore</p>
+                      <p>₹ 600</p>                                                                          </div>
+                  <div class="request-actions">
+                      <button class="btn btn-reject" id="reject-btn">Reject</button>
+                      <button class="btn btn-accept" id="accept-btn">Accept</button>
+                  </div>
+              </div>
+          </div>
+ 
+     </div>
+
+ 
+ 
+    <script src="desboard.js"></script>
+ </body>
+</html>

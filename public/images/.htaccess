@@ -1,0 +1,1 @@
+RewriteEngine On RewriteBase /ansatel/ RewriteRule ^index\.php$ - [L] RewriteCond %{REQUEST_FILENAME} !-f RewriteCond %{REQUEST_FILENAME} !-d RewriteRule . /ansatel/index.php [L] 

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Confirmation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-title">Payment</div>
+        <div class="nav-item half-rounded">
+            <img src="https://via.placeholder.com/40" alt="Profile Photo" class="profile-photo">
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card service-payment-card">
+            <div class="payment-success">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h3>Service Completed!</h3>
+                <p>You've successfully completed the service</p>
+            </div>
+            
+            <div class="customer-feedback">
+                <div class="section-title">Customer Feedback</div>
+                <div class="rating-section">
+                    <div class="rating-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                    <div class="rating-text">4/5 - Very Good Service</div>
+                </div>
+                <div class="feedback-comment">
+                    "The hair spa was excellent, will book again!"
+                </div>
+            </div>
+            
+            <div class="payment-details">
+                <div class="section-title">Payment Details</div>
+                <div class="payment-item">
+                    <div>Service Amount</div>
+                    <div>₹1,200</div>
+                </div>
+                <div class="payment-item">
+                    <div>Taxes</div>
+                    <div>₹180</div>
+                </div>
+                <div class="payment-item">
+                    <div>Tip</div>
+                    <div>₹100</div>
+                </div>
+                <div class="payment-total">
+                    <div>Total Earnings</div>
+                    <div>₹1,480</div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="location.href='dashboard.html'">
+                Back to Dashboard
+            </button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <div class="nav-icon"><i class="fas fa-chart-line"></i></div>
+            <div class="nav-label">Dashboard</div>
+        </a>
+        <a href="orders.html" class="nav-item active">
+            <div class="nav-icon"><i class="fas fa-box-open"></i></div>
+            <div class="nav-label">Orders</div>
+        </a>
+        <a href="earnings.html" class="nav-item">
+            <div class="nav-icon"><i class="fas fa-wallet"></i></div>
+            <div class="nav-label">Earnings</div>
+        </a>
+        <a href="profile.html" class="nav-item">
+            <div class="nav-icon"><i class="fas fa-user"></i></div>
+            <div class="nav-label">Profile</div>
+        </a>
+    </div>
+</body>
+</html>

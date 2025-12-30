@@ -1,0 +1,95 @@
+<?php
+ session_start();
+// echo $_SERVER["HTTP_REFERER"];
+ if($_SERVER["HTTP_REFERER"]=="http://ansatel.com/index.php"  || $_SERVER["HTTP_REFERER"]=="http://ansatel.com/"  || $_SERVER["HTTP_REFERER"]=="http://www.ansatel.com/"  )
+{
+ $i = $_REQUEST["hid"];
+$p = session_id();
+if($p==$i){
+
+error_reporting(E_ALL & ~E_NOTICE);
+if(isset($_REQUEST['button']))
+{ 
+$Name = $_REQUEST["Name"];  
+$Phone = $_REQUEST["Phone"]."-".$_REQUEST["Phone1"]."-".$_REQUEST["Phone2"]." Extn:".$_REQUEST['ext'];  
+$Email = $_REQUEST["Email"];
+$Message = $_REQUEST["Message"];
+
+if (preg_match("/(http:\/\/|www)/", $Message)) {
+		echo "Please don't post links in the questions box - it looks like SPAM and your message has NOT been sent";
+	 exit;	
+  }
+
+if (preg_match('[^\d{3}/525|604|778]', $Phone)) {
+    # if string contains +62 or 62 do something with this number
+} else {
+	
+	echo 'invalid Phone';
+	# do nothing because string doesn't contain +62 or 62
+}
+function is_valid_email($Email) {
+  return preg_match('#^[a-z0-9.!\#$%&\'*+-/=?^_`{|}~]+@([0-9.]+|([^\s]+\.+[a-z]{2,6}))$#si', $Email);
+}
+
+if (!is_valid_email($Email)) {
+  echo 'Sorry, invalid Email';
+  exit;
+}
+
+
+$to = "smann@ansatel.com, info@ansatel.com, bedivicky@gmail.com, bobbybedi@gmail.com";
+ 
+  $subject = "Ansatel  ENQUIRY";
+  $the_message="  <html> <body>
+  <table width='690' height='284'border='1' align='center'>
+  <tr>
+    <td width='227' align='right'>Name : </td>
+    <td width='447'> $Name </td>
+  </tr>
+  <tr>
+    <td width='227' align='right'>Phone : </td>
+    <td width='447'> $Phone </td>
+  </tr>
+  <tr>
+    <td align='right'>Email-Id :</td>
+    <td> $Email </td>
+  </tr>
+  <tr>
+    <td align='right'>Message :</td>
+    <td>  $Message </td>
+  </tr>
+ 
+   
+  </table>  </body>
+</html>";
+
+
+
+
+
+
+
+	$headers = "MIME-Version: 1.0" . "\r\n";
+	$headers .= "Content-type:text/html;charset=iso-8859-1" . "\r\n";		
+	$headers .= "From: Info <info@ansatel.com>";
+	
+	//exit;
+
+	if ( mail($to,$subject,$the_message,$headers) ) {
+	header("location:index.php?msg=".urlencode("succes"));
+	//header("location:index.php");
+	//echo "send success";
+	}else{
+	echo "Mail could not be sent this time! try again.";
+	}
+	}
+	}
+	else
+	{ echo"Unauthorised Access";  }
+}
+else
+{
+	
+header("location:index.php");	
+}
+?>

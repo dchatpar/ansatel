@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mapbox AI Map - Free Testing</title>
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+  <style>
+    #map {
+      height: 100vh;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Mapbox AI Map - Free Testing</h2>
+<div id="map"></div>
+
+<script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+<script>
+  // Replace 'your-access-token' with your Mapbox API key
+  mapboxgl.accessToken = 'your-access-token';
+
+  // Initialize the map
+  var map = new mapboxgl.Map({
+    container: 'map', // ID of the map container
+    style: 'mapbox://styles/mapbox/streets-v11', // Map style
+    center: [77.2090, 28.6139], // New Delhi [longitude, latitude]
+    zoom: 13
+  });
+
+  // Add a marker
+  new mapboxgl.Marker()
+    .setLngLat([77.2090, 28.6139]) // Marker position
+    .setPopup(new mapboxgl.Popup().setHTML("<b>New Delhi</b><br>Capital of India.")) // Popup content
+    .addTo(map);
+
+  // Add navigation controls (zoom and rotation)
+  map.addControl(new mapboxgl.NavigationControl());
+</script>
+
+</body>
+</html>

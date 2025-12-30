@@ -1,0 +1,211 @@
+:root {
+    --primary: #090830;
+    --secondary: #c872de;
+    --accent: #03052c;
+    --light: #FFFFFF;
+  }
+  
+  
+  /* Mobile menu animation */
+  .mobile-menu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  .mobile-menu.open {
+    max-height: 500px;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #c872de;
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a55bc0;
+  }
+  
+  .dark ::-webkit-scrollbar-track {
+    background: #03052c;
+  }
+  
+  .dark ::-webkit-scrollbar-thumb {
+    background: #c872de;
+  }
+  
+  /* Class card hover effect */
+  .class-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+      0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+  
+  /* Hamburger menu dance animation */
+  .hamburger-dance .line {
+    transition: all 0.3s ease;
+  }
+  
+  .hamburger-dance.active .line:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  
+  .hamburger-dance.active .line:nth-child(2) {
+    opacity: 0;
+  }
+  
+  .hamburger-dance.active .line:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+  
+  /* Logo animation */
+  .logo-text {
+    background: linear-gradient(90deg, #c872de, #ffffff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 5s ease infinite;
+    background-size: 200% 200%;
+  }
+  
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+  
+  /* Dark mode toggle */
+  .toggle-checkbox:checked {
+    right: 0;
+    border-color: #c872de;
+  }
+  
+  .toggle-checkbox:checked + .toggle-label {
+    background-color: #c872de;
+  }
+  .letter {
+    opacity: 0;
+    display: inline-block; /* required for translate/scale/rotate */
+    will-change: transform;
+  }
+  
+  .desktop-nav a {
+    position: relative;
+    transition: width 0.2s ease-in;
+  }
+  
+  .desktop-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    background-color: #090830;
+    width: 0%;
+    border-radius: 1%;
+    transition: width 0.4s ease-in-out;
+  }
+  
+  /* Default styles */
+  .desktop-nav a {
+    position: relative;
+    transition: all 0.5s ease-in;
+  }
+  
+  .desktop-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    height: 1px;
+    width: 0%;
+    border-radius: 1%;
+    background-color: #03052c; /* Default color */
+    transition: width 0.3s ease-in-out;
+  }
+  
+  /* On hover, expand the underline */
+  .desktop-nav a:hover::after {
+    width: 100%;
+  }
+  
+  /* Dark Mode with Tailwind */
+  @media (prefers-color-scheme: dark) {
+    .desktop-nav a::after {
+      background-color: #03052c; /* Light color in dark mode */
+    }
+  }
+  
+  /* Tailwind dark class handling */
+  .dark .desktop-nav a::after {
+    background-color: #ffffff; /* Dark color for ::after in dark mode */
+  }
+  
+  
+  /* Highlight active navigation item */
+  .nav-link-active {
+    color: var(--secondary);  /* Change text color for active link */
+  }
+  
+  .nav-link-active::after {
+    width: 100%; /* The active link gets the underline */
+    background-color: var(--secondary); /* Underline color for active link */
+  }
+  
+  
+  
+ 
+  
+  .service-card:hover .dance-icon {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 12px rgba(200, 114, 222, 0.5));
+  }
+
+ 
+  .filter-btn.active{
+    background-color: #c872de;
+    
+  }
+
+
+  .founder-frame {
+    clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+  }
+
+  .team-card:hover .team-photo {
+    transform: translateY(-10px);
+  }
+
+  .journey-pattern {
+    background-image: radial-gradient(#c872de33 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  @keyframes pathAnimation {
+    0% {
+      stroke-dashoffset: 1000;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  .svg-path {
+    stroke-dasharray: 1000;
+    animation: pathAnimation 3s ease-out forwards;
+  }

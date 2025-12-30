@@ -1,0 +1,38 @@
+{
+  "name": "Ansatel",
+  "short_name": "Ansatel",
+  "icons": [{
+      "src": "images/ansatel-128.png",
+      "type": "image/png",
+      "sizes": "128x128"
+    }, {
+      "src": "images/ansatel-152.png",
+      "type": "image/png",
+      "sizes": "152x152"
+    }, {
+      "src": "images/ansatel-144.png",
+      "type": "image/png",
+      "sizes": "144x144"
+    }, {
+      "src": "images/ansatel-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "images/ansatel-256.png",
+      "type": "image/png",
+      "sizes": "256x256"
+    },
+    {
+      "src": "images/ansatel-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+  }],
+  "version": "1.0.0",
+  "description": "Ansatel is a leading company providing Panasonic Business Phone Systems",
+  "start_url": "/",
+  "launch_path": "/",
+  "display": "fullscreen",
+  "background_color": "#30558e",
+  "theme_color": "#ffffff"
+}
